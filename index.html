@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配列標本 — Space を押さえたまま打つ配列</title>
+    <meta
+      name="description"
+      content="xremap の設定ファイル（modmap.nix / keymap.nix）から機械的に再現したキーボード配列。押し続けて切り替わるレイヤーを、実際に打って確かめられる。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='14' rx='3' fill='%23171b19'/%3E%3Crect x='7' y='13' width='18' height='6' rx='2' fill='%23ede'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#stage">配列へ</a>
+
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <span class="path">~/nixos-config/modules/xremap</span>
+        <nav aria-label="ページ内">
+          <a href="#layers">レイヤー</a>
+          <a href="#keys">押し続けるキー</a>
+          <a href="#notes">出典</a>
+          <a class="ext" href="https://github.com/Siokonbu966/xremap-layout-specimen">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <h1><span class="h1-line">Space を押さえたまま、</span><span class="h1-line">打つ。</span></h1>
+          <p class="lede">
+            この配列は、キーを<b>押し続ける</b>ことで数字と記号のレイヤーに切り替わります。
+            下のキーボードは xremap の設定（modmap.nix と keymap.nix）をそのまま読み、
+            打ったときに何が出るかを再現したものです。押し続けると、刻印が入れ替わります。
+          </p>
+        </div>
+        <div class="hero-spec">
+          <div class="field">
+            <span class="field-label">キーボード</span>
+            <div class="switch" id="device-switch" role="group" aria-label="キーボードの選択"></div>
+          </div>
+          <dl class="stat">
+            <div><dt>対象</dt><dd id="stat-devices">—</dd></div>
+            <div><dt>レイヤー</dt><dd id="stat-layers">—</dd></div>
+            <div><dt>keymap</dt><dd id="stat-rules">—</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="stage wrap" id="stage" aria-label="配列を打って試す">
+        <div class="receipt">
+          <span class="receipt-label">打鍵結果</span>
+          <div class="receipt-text" id="output" aria-live="polite"></div>
+          <div class="receipt-meta">
+            <span id="last-rule">キーを押すと、ここに理由が出ます</span>
+          </div>
+        </div>
+
+        <div class="lights" id="lights" aria-label="現在のレイヤー"></div>
+
+        <div class="board-scroll">
+          <div class="board" id="board"></div>
+          <div class="board board-jis" id="board-jis" hidden></div>
+        </div>
+
+        <div class="stage-foot">
+          <p class="hint">
+            Space・右 Alt・z・/ は押し続けるとレイヤー、単独で押すと文字。h は Shift、b は Alt、n は Ctrl。
+            画面のキーをクリックしても打てます。せまい画面では、キーボードを横にスクロールできます。
+          </p>
+          <button class="practice-toggle" id="practice-toggle" type="button" aria-expanded="false">
+            練習する
+          </button>
+        </div>
+
+        <div class="practice" id="practice" hidden>
+          <div class="practice-head">
+            <span class="field-label">お題</span>
+            <div class="tabs" id="practice-targets"></div>
+          </div>
+          <p class="practice-text" id="practice-text"></p>
+          <div class="practice-foot">
+            <span class="practice-hint" id="practice-hint"></span>
+            <span class="practice-score" id="practice-score"></span>
+            <button class="linkish" id="practice-reset" type="button">やり直す</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section" id="layers">
+        <h2>レイヤーを並べる</h2>
+        <p class="section-lede">
+          同じキーボードを、修飾キーごとに並べ直したもの。キーキャップの左上と右下に出ている小さな文字が、
+          それぞれ L1 と L2 の出力です。ここに載っていないキーは、どのレイヤーでも同じ文字を出します。
+        </p>
+        <div id="sheets" class="sheets"></div>
+      </section>
+
+      <section class="wrap section" id="keys">
+        <h2>押し続けると変わるキー</h2>
+        <p class="section-lede">
+          modmap の <code>held</code> と <code>alone</code>。単独で押したときと、押し続けて他のキーと組み合わせたときで、
+          役割が入れ替わります。<code>free_hold</code> なので、時間では決まらず「他のキーを押したかどうか」で決まります。
+        </p>
+        <div class="table-wrap">
+          <table class="spec" id="dual-table">
+            <thead>
+              <tr><th>物理キー</th><th>単独で押す</th><th>押し続ける</th><th>起きること</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h3>修飾キーの位置</h3>
+        <p class="section-lede">
+          修飾キーはホームポジション側へ寄せられ、もとの位置のキーは別の文字に変わっています。
+          左 Shift の位置は <code>z</code>、右 Shift の位置は <code>b</code> です。
+        </p>
+        <div class="table-wrap">
+          <table class="spec" id="modifier-table">
+            <thead>
+              <tr><th>修飾キー</th><th>物理キー</th><th>備考</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap section" id="notes">
+        <h2>このページの作り方</h2>
+        <p class="section-lede">
+          キーを押すと、xremap と同じ順番で評価しています。物理キーを <code>modmap</code> に通し、
+          その出力を <code>keymap</code> に通す。keymap は修飾キーが完全に一致するルールを先に、
+          次に不足している修飾キーが少ないルールを探します。複合キーの単独打鍵も、keymap を通ります。
+        </p>
+        <div class="cols">
+          <div>
+            <h3>読み込んだファイル</h3>
+            <ul class="plain" id="file-list"></ul>
+            <h3>除外されるアプリ</h3>
+            <p class="note">
+              次のアプリでは配列が適用されません（<code>ignore_apps</code>）。
+              ゲーム用のマウスボタン割り当てだけは別ルールとして残ります。
+            </p>
+            <ul class="plain mono" id="app-list"></ul>
+          </div>
+          <div>
+            <h3>正確さについて</h3>
+            <p class="note">
+              このページは設定ファイルの写しから計算した参考図です。実機の xremap はカーネルのキー入力を扱うため、
+              キーボードのファームウェアや IME、アプリ側のショートカットによって結果が変わることがあります。
+              打鍵はブラウザの中だけで処理され、どこにも送信されません。
+            </p>
+            <h3>参考</h3>
+            <ul class="plain">
+              <li><a class="ext" href="https://github.com/xremap/xremap">xremap</a> — 設定の書式と評価順</li>
+              <li><a class="ext" href="https://github.com/Siokonbu966/xremap-layout-specimen">このサイトのソース</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <span>配列標本</span>
+      <span class="mono">xremap / modmap.nix + keymap.nix</span>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
