@@ -1,6 +1,6 @@
 # 配列標本 — xremap layout specimen
 
-`~/nixos-config/modules/xremap` の設定を、ブラウザで実際に打って確かめられるようにしたページです。ビルド不要の静的サイトで、GitHub Pages で公開しています。
+`~/nixos-config/modules/xremap` の設定を、ブラウザで実際に打って確かめられるようにしたページです。大西配列をもとにした配列を、xremap の modmap / keymap から再現しています。ビルド不要の静的サイトで、GitHub Pages で公開しています。
 
 - 公開ページ: https://siokonbu966.github.io/xremap-layout-specimen/
 
@@ -8,6 +8,7 @@
 
 - 画面のキーボードをクリックするか、物理キーボードで打つと、xremap と同じ順序で結果を計算します。
 - `Space`・右 `Alt`・`z`・`/` を押し続けるとレイヤー（L1 / L2 / IME）が切り替わり、キーキャップの刻印も入れ替わります。
+- 早見シートは Base / L1 / L2 の 3 段。Shift と IME は修飾キーなので、段としては並べていません。
 - キーキャップの見方
   - 中央: ベースの出力（修飾キーを押している間はその時点の出力）
   - 左上: L1 の出力 / 右下: L2 の出力

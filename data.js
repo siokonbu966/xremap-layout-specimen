@@ -391,13 +391,14 @@
       Super_R: { modifier: "Super", label: "Super", wide: true }
     },
 
-    /* レイヤー表示（早見シート・状態ランプ） */
+    /* レイヤー表示（早見シート・状態ランプ）
+       Shift と IME は配列の段ではなく修飾キーの扱いなので、一覧には出さない。 */
     layers: [
       { id: "base", label: "Base", detail: "そのまま", mods: [], release: "" },
-      { id: "shift", label: "Shift", detail: "h を押しながら", mods: ["Shift"], release: "h" },
+      { id: "shift", label: "Shift", detail: "h を押しながら", mods: ["Shift"], release: "h", shown: false },
       { id: "l1", label: "L1", detail: "Space を押しながら", mods: ["Insert"], release: "Space" },
       { id: "l2", label: "L2", detail: "Alt を押しながら", mods: ["ScrollLock"], release: "Alt" },
-      { id: "ime", label: "IME", detail: "z か / を押しながら", mods: ["Menu"], release: "z / /" }
+      { id: "ime", label: "IME", detail: "z か / を押しながら", mods: ["Menu"], release: "z / /", shown: false }
     ],
 
     /* 長押しでレイヤーに入るキーの説明 */

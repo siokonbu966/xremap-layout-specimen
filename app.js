@@ -128,6 +128,13 @@
     })[0];
   }
 
+  /* 早見シートとランプに出すレイヤー（Shift / IME は出さない） */
+  function shownLayers() {
+    return D.layers.filter(function (l) {
+      return l.shown !== false;
+    });
+  }
+
   function releaseLabel(layerId) {
     if (layerId === "shift") return "h";
     if (layerId === "l1") return "Space";
@@ -332,22 +339,23 @@
 
   function renderLights() {
     var active = sim.state().layers;
-    var items = [{ id: "base", label: "Base" }].concat(
-      D.layers
-        .filter(function (l) {
-          return l.id !== "base";
-        })
-        .map(function (l) {
-          return { id: l.id, label: l.label };
-        })
-    );
+    var layers = shownLayers();
+    var ids = layers.map(function (l) {
+      return l.id;
+    });
+    /* 一覧に無いレイヤー（Shift / IME）だけが効いているときは Base を点けたままにする */
+    var baseOn =
+      active.filter(function (id) {
+        return ids.indexOf(id) !== -1;
+      }).length === 0;
+
     el.lights.textContent = "";
-    items.forEach(function (item) {
+    layers.forEach(function (layer) {
       var span = document.createElement("span");
       span.className = "light";
-      span.dataset.layer = item.id;
-      span.textContent = item.label;
-      var on = item.id === "base" ? active.length === 0 : active.indexOf(item.id) !== -1;
+      span.dataset.layer = layer.id;
+      span.textContent = layer.label;
+      var on = layer.id === "base" ? baseOn : active.indexOf(layer.id) !== -1;
       if (on) span.classList.add("on");
       el.lights.appendChild(span);
     });
@@ -619,7 +627,7 @@
   function renderSheets() {
     el.sheets.textContent = "";
     var baseLayout = engine.layout(state.device, "base");
-    D.layers.forEach(function (layer) {
+    shownLayers().forEach(function (layer) {
       var section = document.createElement("div");
       section.className = "sheet";
       section.dataset.layer = layer.id;
@@ -772,7 +780,15 @@
     var usCount = D.devices.us.names.length;
     var jisCount = D.devices.jis.names.length;
     el.devices.textContent = "US " + usCount + " 台 / JIS " + jisCount + " 台";
-    el.layers.textContent = D.layers.length + " 段（Base / Shift / L1 / L2 / IME）";
+    el.layers.textContent =
+      shownLayers()
+        .map(function (l) {
+          return l.label;
+        })
+        .join(" / ") +
+      "（" +
+      shownLayers().length +
+      " 段）";
     el.rules.textContent = engine.entries.length + " 行";
 
     el.files.classList.add("mono");
