@@ -729,7 +729,6 @@ h3 {
 .section-lede {
   max-width: 62ch;
   margin: 0 0 26px;
-  font-size: 14.5px;
   line-height: 1.95;
   color: var(--ink-soft);
 }
@@ -803,7 +802,7 @@ h3 {
 .sheet-detail {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 3px;
 }
 
